@@ -1,0 +1,23 @@
+version: "3.8"
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend/uploads:/app/backend/uploads
+      - ./backend:/app/backend
+    environment:
+      - DATABASE_URL=file:./dev.db
+      - JWT_ACCESS_TOKEN_SECRET=devsecret
+      - JWT_REFRESH_TOKEN_SECRET=devrefresh
+      - PORT=4000
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "5173:80"

@@ -1,0 +1,26 @@
+# Dockerfile for backend
+FROM node:20-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY backend/package.json backend/package-lock.json* ./
+
+# Install dependencies
+RUN npm ci
+
+# Copy backend source code
+COPY backend ./backend
+
+# Generate Prisma client
+RUN npx prisma generate --schema=backend/prisma/schema.prisma
+
+# Build backend (if using TS)
+RUN npm run build --prefix backend
+
+# Expose port
+EXPOSE 4000
+
+# Start backend
+CMD ["node", "backend/dist/server.js"]
